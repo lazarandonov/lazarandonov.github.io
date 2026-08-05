@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lazar Andonov — AI QA Platform</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0A1628;
+    --blue:   #1A6BCC;
+    --lblue:  #E8F1FB;
+    --white:  #ffffff;
+    --gray:   #6B7280;
+    --lgray:  #F4F6F9;
+    --dgray:  #374151;
+    --accent: #60A5FA;
+    --green:  #059669;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--white);
+    color: var(--dgray);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 56px;
+  }
+  .nav-logo {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .nav-cta {
+    background: var(--blue); color: var(--white);
+    border: none; border-radius: 6px;
+    padding: 8px 20px; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #1559aa; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 140px 40px 80px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800; color: var(--white);
+    line-height: 1.15; max-width: 820px; margin: 0 auto 24px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 17px; color: #BFD4F0;
+    max-width: 600px; margin: 0 auto 40px; line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--blue); color: var(--white);
+    padding: 14px 32px; border-radius: 8px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #1559aa; }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 14px 32px; border-radius: 8px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--blue);
+    display: flex; justify-content: center;
+    flex-wrap: wrap; gap: 0;
+  }
+  .stat-item {
+    padding: 24px 48px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-val {
+    font-size: 28px; font-weight: 800; color: var(--white);
+    display: block; line-height: 1.1;
+  }
+  .stat-lbl {
+    font-size: 11px; color: rgba(255,255,255,0.7);
+    text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--blue); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: clamp(24px, 3vw, 36px); font-weight: 800;
+    color: var(--navy); margin-bottom: 16px; line-height: 1.2;
+  }
+  .section-body {
+    font-size: 16px; color: var(--gray);
+    max-width: 640px; line-height: 1.75; margin-bottom: 48px;
+  }
+  .divider {
+    height: 2px; background: var(--blue);
+    width: 48px; margin-bottom: 20px;
+  }
+
+  /* PROBLEM GRID */
+  .grid-2 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .prob-card {
+    background: var(--navy);
+    border-radius: 10px; padding: 24px;
+  }
+  .prob-card h3 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .prob-card p  { font-size: 13px; color: #BFD4F0; line-height: 1.65; }
+
+  /* FEATURES */
+  .feat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .feat-card {
+    background: var(--lgray);
+    border-radius: 10px; padding: 22px;
+    border-top: 3px solid var(--blue);
+  }
+  .feat-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .feat-card p  { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+  /* HOW IT WORKS */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex; gap: 20px; align-items: flex-start;
+    background: var(--lgray); border-radius: 10px; padding: 22px;
+  }
+  .step-num {
+    font-size: 28px; font-weight: 800; color: var(--blue);
+    line-height: 1; min-width: 42px;
+  }
+  .step-content h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .step-content p  { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+  /* TEAM */
+  .team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .team-card {
+    background: var(--lgray); border-radius: 10px; padding: 28px;
+    border-left: 4px solid var(--blue);
+  }
+  .team-card .name { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .team-card .role { font-size: 12px; font-weight: 600; color: var(--blue); margin: 4px 0 12px; }
+  .team-card p     { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--navy);
+    padding: 80px 40px; text-align: center;
+  }
+  .cta-section h2 {
+    font-size: clamp(26px, 3.5vw, 40px); font-weight: 800;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .cta-section p {
+    font-size: 16px; color: #BFD4F0;
+    max-width: 520px; margin: 0 auto 36px; line-height: 1.7;
+  }
+  .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--lgray); border-radius: 12px;
+    padding: 40px; display: flex; gap: 40px; flex-wrap: wrap;
+    max-width: 700px; margin: 0 auto;
+  }
+  .contact-item { flex: 1; min-width: 200px; }
+  .contact-item .clabel {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--blue); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .contact-item .cname  { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .contact-item .crole  { font-size: 12px; color: var(--gray); margin-bottom: 10px; }
+  .contact-item a {
+    display: block; font-size: 13px; color: var(--blue);
+    text-decoration: none; margin-top: 3px;
+  }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); text-align: center;
+    padding: 24px 40px;
+    font-size: 12px; color: rgba(255,255,255,0.35);
+  }
+
+  /* CALENDAR MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(10,22,40,0.85); align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 14px;
+    padding: 40px; max-width: 480px; width: 90%; text-align: center;
+  }
+  .modal h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .modal p  { font-size: 14px; color: var(--gray); margin-bottom: 28px; line-height: 1.6; }
+  .modal-options { display: flex; flex-direction: column; gap: 12px; }
+  .modal-option {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--lgray); border-radius: 8px; padding: 16px 20px;
+    text-decoration: none; color: var(--navy);
+    font-weight: 600; font-size: 14px; transition: background 0.15s;
+  }
+  .modal-option:hover { background: var(--lblue); }
+  .modal-option .icon { font-size: 20px; }
+  .modal-close {
+    margin-top: 20px; background: none; border: none;
+    color: var(--gray); font-size: 13px; cursor: pointer;
+  }
+  .modal-close:hover { color: var(--navy); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 120px 20px 60px; }
+    section { padding: 60px 20px; }
+    .stat-item { padding: 18px 24px; }
+    .step { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lazar Andonov</div>
+  <a class="nav-cta" href="#" onclick="openModal(); return false;">Schedule a Meeting</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow">Pre-Seed — Investor Overview</span>
+  <h1>The AI Agent That <span>Never Stops</span> Testing Your Product</h1>
+  <p class="hero-sub">
+    Autonomous QA across frontend, backend, and design — from first commit to production.
+    No manual scripts. No fragmentation. No bugs slipping through.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#" onclick="openModal(); return false;">Schedule a Meeting</a>
+    <a class="btn-secondary" href="mailto:lazar@andonov.biz">lazar@andonov.biz</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-val">35M+</span>
+    <div class="stat-lbl">RSD Revenue 2026</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val">15+</span>
+    <div class="stat-lbl">Enterprise Clients</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val">5</span>
+    <div class="stat-lbl">Markets</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val">A+</span>
+    <div class="stat-lbl">Credit Rating</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-label">The Problem</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Manual QA Is Broken</h2>
+  <p class="section-body">
+    Software teams spend enormous time and money on quality assurance — yet bugs still reach
+    production. Manual testing is slow, inconsistent, and doesn't scale with modern development cycles.
+  </p>
+  <div class="grid-2">
+    <div class="prob-card">
+      <h3>Too Slow</h3>
+      <p>Manual QA cycles take days or weeks. By the time bugs are found and filed, the codebase has already moved on.</p>
+    </div>
+    <div class="prob-card">
+      <h3>Inconsistent Coverage</h3>
+      <p>Human testers miss edge cases. Frontend and backend are rarely tested in unison. Design drift goes undetected.</p>
+    </div>
+    <div class="prob-card">
+      <h3>Painful Documentation</h3>
+      <p>Filing bug reports is manual and unstructured. Critical context is lost between testers, developers, and PMs.</p>
+    </div>
+    <div class="prob-card">
+      <h3>Tool Fragmentation</h3>
+      <p>Figma for design, Jira for tracking, separate tools for testing — none of which talk to each other automatically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" style="background: var(--lgray); max-width: 100%; padding: 80px 40px;">
+<div style="max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">The Solution</div>
+  <div class="divider"></div>
+  <h2 class="section-title">One Agent. Full Stack. Any Stage.</h2>
+  <p class="section-body">
+    An AI QA agent that plugs into your entire product stack and autonomously tests,
+    documents, and files bugs — whether your product is in development or already live.
+  </p>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <h3>Universal Integration</h3>
+      <p>Connects to websites, web apps, Figma, Adobe XD, Jira, Linear, GitHub Issues, and any project board via API.</p>
+    </div>
+    <div class="feat-card">
+      <h3>Full-Stack Testing</h3>
+      <p>Tests both frontend (UI, UX, responsiveness) and backend (APIs, data integrity, performance) in one autonomous run.</p>
+    </div>
+    <div class="feat-card">
+      <h3>Works at Any Stage</h3>
+      <p>Runs on projects in active development and on live production environments — continuous QA from first commit to launch.</p>
+    </div>
+    <div class="feat-card">
+      <h3>Smart Bug Filing</h3>
+      <p>Automatically creates structured bug epics with FE and BE breakdowns, screenshots, reproduction steps, and severity levels.</p>
+    </div>
+    <div class="feat-card">
+      <h3>Offline Report Generation</h3>
+      <p>No project board? Generates a clean, organized bug report document with full FE/BE categorization — ready to share.</p>
+    </div>
+    <div class="feat-card">
+      <h3>Design-to-Dev Validation</h3>
+      <p>Compares live implementation against Figma or Adobe XD designs to detect visual regressions before they reach the client.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">How It Works</div>
+  <div class="divider"></div>
+  <h2 class="section-title">From Setup to Bug Report in Minutes</h2>
+  <p class="section-body">No onboarding calls. No custom configuration. Connect your stack and the agent handles the rest.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Connect Your Stack</h3>
+        <p>Link your product URL, Figma/Adobe XD design files, codebase, and project board. Setup takes under 10 minutes.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Define Your Scope</h3>
+        <p>Tell the agent what to test — specific flows, full regression, design consistency, API endpoints, or all of the above.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Agent Runs Autonomously</h3>
+        <p>The AI crawls your product, executes test scenarios across FE and BE, compares against design files, and identifies issues with full context.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h3>Bugs Are Filed or Documented</h3>
+        <p>Synced with a board? Structured bug epics are created automatically. No board? A clean, categorized report document is generated and ready to share.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background: var(--lgray); max-width: 100%; padding: 80px 40px;">
+<div style="max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">The Team</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Built by People Who Lived the Problem</h2>
+  <p class="section-body">
+    We are not researchers who discovered a QA gap in a lab. We are software builders who shipped
+    production systems for 15+ enterprise clients — and built this because nothing on the market
+    was good enough for the work we were already doing.
+  </p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="name">Lazar Andonov</div>
+      <div class="role">Co-Founder — Business & Growth</div>
+      <p>7 new enterprise clients closed in 2026. Opened markets across Serbia, Montenegro, Croatia, and beyond. Former competitive basketball player who trained alongside NBA player Vasilije Micic. Deep expertise in B2B negotiations, client discovery, and product positioning.</p>
+    </div>
+    <div class="team-card">
+      <div class="name">Mihajlo Jezdic</div>
+      <div class="role">Co-Founder — Engineering & Product</div>
+      <p>Led engineering delivery for 15+ production projects across mobile, web, and e-commerce. Architected systems at scale for telecom, fintech, and public sector clients — including the official EXPO 2027 Belgrade app and the Yettel Serbia iOS platform.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Let's Talk</h2>
+  <p>
+    We are raising a pre-seed round and looking for investors who bring more than capital.
+    If this resonates, we'd love 30 minutes of your time.
+  </p>
+  <div class="cta-buttons">
+    <a class="btn-primary" href="#" onclick="openModal(); return false;">Schedule a Meeting</a>
+    <a class="btn-secondary" href="mailto:lazar@andonov.biz">Send a Message</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="text-align:center">Contact</div>
+  <div class="divider" style="margin: 8px auto 20px;"></div>
+  <h2 class="section-title" style="text-align:center">Get in Touch</h2>
+  <div class="contact-box">
+    <div class="contact-item">
+      <div class="clabel">Co-Founder, Business</div>
+      <div class="cname">Lazar Andonov</div>
+      <div class="crole">Business Development & Growth</div>
+      <a href="mailto:lazar@andonov.biz">lazar@andonov.biz</a>
+      <a href="tel:+381606475250">+381 60 647 5250</a>
+    </div>
+    <div class="contact-item">
+      <div class="clabel">Co-Founder, Engineering</div>
+      <div class="cname">Mihajlo Jezdic</div>
+      <div class="crole">Engineering & Product</div>
+      <a href="mailto:mihajlojezdic@gmail.com">mihajlojezdic@gmail.com</a>
+      <a href="tel:+381603129506">+381 60 312 9506</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Lazar Andonov &amp; Mihajlo Jezdic — Confidential. For investor use only.
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3>Schedule a Meeting</h3>
+    <p>Choose how you'd like to connect with us. We're available for a 30-minute intro call at your convenience.</p>
+    <div class="modal-options">
+      <a class="modal-option" href="mailto:lazar@andonov.biz?subject=Meeting Request — Investor Call&body=Hi Lazar,%0D%0A%0D%0AI'd like to schedule a call to learn more about your AI QA platform.%0D%0A%0D%0APreferred time:%0D%0A%0D%0ABest regards,">
+        <span class="icon">✉️</span>
+        <div>
+          <div>Email Us Directly</div>
+          <div style="font-size:12px;font-weight:400;color:#6B7280;margin-top:2px">lazar@andonov.biz</div>
+        </div>
+      </a>
+      <a class="modal-option" href="https://calendly.com" target="_blank">
+        <span class="icon">📅</span>
+        <div>
+          <div>Book via Calendly</div>
+          <div style="font-size:12px;font-weight:400;color:#6B7280;margin-top:2px">Pick a time that works for you</div>
+        </div>
+      </a>
+      <a class="modal-option" href="https://wa.me/381606475250" target="_blank">
+        <span class="icon">💬</span>
+        <div>
+          <div>WhatsApp</div>
+          <div style="font-size:12px;font-weight:400;color:#6B7280;margin-top:2px">+381 60 647 5250</div>
+        </div>
+      </a>
+    </div>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  function openModal()  { document.getElementById('modal').classList.add('open'); }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+</script>
+
+</body>
+</html>
