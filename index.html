@@ -1,511 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lazar Andonov — AI QA Platform</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazar Andonov · iOS</title>
+<meta name="description" content="Lazar Andonov — Senior iOS Engineer in Belgrade. 9+ years, 20+ apps shipped in Swift, SwiftUI and TCA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --navy:   #0A1628;
-    --blue:   #1A6BCC;
-    --lblue:  #E8F1FB;
-    --white:  #ffffff;
-    --gray:   #6B7280;
-    --lgray:  #F4F6F9;
-    --dgray:  #374151;
-    --accent: #60A5FA;
-    --green:  #059669;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--white);
-    color: var(--dgray);
-    line-height: 1.6;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: var(--navy);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 40px; height: 56px;
-  }
-  .nav-logo {
-    font-size: 13px; font-weight: 700; color: var(--accent);
-    letter-spacing: 1.5px; text-transform: uppercase;
-  }
-  .nav-cta {
-    background: var(--blue); color: var(--white);
-    border: none; border-radius: 6px;
-    padding: 8px 20px; font-size: 13px; font-weight: 600;
-    cursor: pointer; text-decoration: none;
-    transition: background 0.2s;
-  }
-  .nav-cta:hover { background: #1559aa; }
-
-  /* HERO */
-  .hero {
-    background: var(--navy);
-    padding: 140px 40px 80px;
-    text-align: center;
-  }
-  .hero-eyebrow {
-    display: inline-block;
-    font-size: 11px; font-weight: 700; letter-spacing: 2px;
-    color: var(--accent); text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(32px, 5vw, 56px);
-    font-weight: 800; color: var(--white);
-    line-height: 1.15; max-width: 820px; margin: 0 auto 24px;
-  }
-  .hero h1 span { color: var(--accent); }
-  .hero-sub {
-    font-size: 17px; color: #BFD4F0;
-    max-width: 600px; margin: 0 auto 40px; line-height: 1.7;
-  }
-  .hero-actions {
-    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-  }
-  .btn-primary {
-    background: var(--blue); color: var(--white);
-    padding: 14px 32px; border-radius: 8px;
-    font-size: 15px; font-weight: 600;
-    text-decoration: none; transition: background 0.2s;
-  }
-  .btn-primary:hover { background: #1559aa; }
-  .btn-secondary {
-    background: transparent; color: var(--white);
-    padding: 14px 32px; border-radius: 8px;
-    font-size: 15px; font-weight: 600;
-    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.25);
-    transition: border-color 0.2s;
-  }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* STATS BAR */
-  .stats-bar {
-    background: var(--blue);
-    display: flex; justify-content: center;
-    flex-wrap: wrap; gap: 0;
-  }
-  .stat-item {
-    padding: 24px 48px; text-align: center;
-    border-right: 1px solid rgba(255,255,255,0.15);
-  }
-  .stat-item:last-child { border-right: none; }
-  .stat-val {
-    font-size: 28px; font-weight: 800; color: var(--white);
-    display: block; line-height: 1.1;
-  }
-  .stat-lbl {
-    font-size: 11px; color: rgba(255,255,255,0.7);
-    text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
-  }
-
-  /* SECTIONS */
-  section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
-  .section-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 2px;
-    color: var(--blue); text-transform: uppercase; margin-bottom: 8px;
-  }
-  .section-title {
-    font-size: clamp(24px, 3vw, 36px); font-weight: 800;
-    color: var(--navy); margin-bottom: 16px; line-height: 1.2;
-  }
-  .section-body {
-    font-size: 16px; color: var(--gray);
-    max-width: 640px; line-height: 1.75; margin-bottom: 48px;
-  }
-  .divider {
-    height: 2px; background: var(--blue);
-    width: 48px; margin-bottom: 20px;
-  }
-
-  /* PROBLEM GRID */
-  .grid-2 {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .prob-card {
-    background: var(--navy);
-    border-radius: 10px; padding: 24px;
-  }
-  .prob-card h3 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-  .prob-card p  { font-size: 13px; color: #BFD4F0; line-height: 1.65; }
-
-  /* FEATURES */
-  .feat-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  .feat-card {
-    background: var(--lgray);
-    border-radius: 10px; padding: 22px;
-    border-top: 3px solid var(--blue);
-  }
-  .feat-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-  .feat-card p  { font-size: 13px; color: var(--gray); line-height: 1.65; }
-
-  /* HOW IT WORKS */
-  .steps { display: flex; flex-direction: column; gap: 12px; }
-  .step {
-    display: flex; gap: 20px; align-items: flex-start;
-    background: var(--lgray); border-radius: 10px; padding: 22px;
-  }
-  .step-num {
-    font-size: 28px; font-weight: 800; color: var(--blue);
-    line-height: 1; min-width: 42px;
-  }
-  .step-content h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-  .step-content p  { font-size: 13px; color: var(--gray); line-height: 1.65; }
-
-  /* TEAM */
-  .team-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-  }
-  .team-card {
-    background: var(--lgray); border-radius: 10px; padding: 28px;
-    border-left: 4px solid var(--blue);
-  }
-  .team-card .name { font-size: 16px; font-weight: 700; color: var(--navy); }
-  .team-card .role { font-size: 12px; font-weight: 600; color: var(--blue); margin: 4px 0 12px; }
-  .team-card p     { font-size: 13px; color: var(--gray); line-height: 1.65; }
-
-  /* CTA SECTION */
-  .cta-section {
-    background: var(--navy);
-    padding: 80px 40px; text-align: center;
-  }
-  .cta-section h2 {
-    font-size: clamp(26px, 3.5vw, 40px); font-weight: 800;
-    color: var(--white); margin-bottom: 16px;
-  }
-  .cta-section p {
-    font-size: 16px; color: #BFD4F0;
-    max-width: 520px; margin: 0 auto 36px; line-height: 1.7;
-  }
-  .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-  /* CONTACT */
-  .contact-box {
-    background: var(--lgray); border-radius: 12px;
-    padding: 40px; display: flex; gap: 40px; flex-wrap: wrap;
-    max-width: 700px; margin: 0 auto;
-  }
-  .contact-item { flex: 1; min-width: 200px; }
-  .contact-item .clabel {
-    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
-    color: var(--blue); text-transform: uppercase; margin-bottom: 4px;
-  }
-  .contact-item .cname  { font-size: 15px; font-weight: 700; color: var(--navy); }
-  .contact-item .crole  { font-size: 12px; color: var(--gray); margin-bottom: 10px; }
-  .contact-item a {
-    display: block; font-size: 13px; color: var(--blue);
-    text-decoration: none; margin-top: 3px;
-  }
-  .contact-item a:hover { text-decoration: underline; }
-
-  /* FOOTER */
-  footer {
-    background: var(--navy); text-align: center;
-    padding: 24px 40px;
-    font-size: 12px; color: rgba(255,255,255,0.35);
-  }
-
-  /* CALENDAR MODAL */
-  .modal-overlay {
-    display: none; position: fixed; inset: 0; z-index: 999;
-    background: rgba(10,22,40,0.85); align-items: center; justify-content: center;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--white); border-radius: 14px;
-    padding: 40px; max-width: 480px; width: 90%; text-align: center;
-  }
-  .modal h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-  .modal p  { font-size: 14px; color: var(--gray); margin-bottom: 28px; line-height: 1.6; }
-  .modal-options { display: flex; flex-direction: column; gap: 12px; }
-  .modal-option {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--lgray); border-radius: 8px; padding: 16px 20px;
-    text-decoration: none; color: var(--navy);
-    font-weight: 600; font-size: 14px; transition: background 0.15s;
-  }
-  .modal-option:hover { background: var(--lblue); }
-  .modal-option .icon { font-size: 20px; }
-  .modal-close {
-    margin-top: 20px; background: none; border: none;
-    color: var(--gray); font-size: 13px; cursor: pointer;
-  }
-  .modal-close:hover { color: var(--navy); }
-
-  @media (max-width: 600px) {
-    nav { padding: 0 20px; }
-    .hero { padding: 120px 20px 60px; }
-    section { padding: 60px 20px; }
-    .stat-item { padding: 18px 24px; }
-    .step { flex-direction: column; gap: 8px; }
-  }
+/* VOICE: confident engineer's calling card, calm and precise
+   IDEA: an iPhone home screen — the apps he shipped are the icons
+   PICTURE: a large phone with a grid of shipped apps, dock = core stack
+   COLOUR and TYPE: white / deep ink, Swift orange as the one hot field; Schibsted Grotesk
+   LAYOUT: name + phone, then a timeline of roles, skills, contact band in orange */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#111418,#eef0f3);--mute:light-dark(#5b6270,#9aa1ad);
+--line:light-dark(#e6e8ec,#23272e);--soft:light-dark(#f4f5f7,#16191e);--acc:#f05138;--acc2:light-dark(#fff0ec,#2a1612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;font-weight:800;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;margin:0 0 24px;text-wrap:balance;letter-spacing:-.01em}
+.role{font-size:20px;font-weight:700;color:var(--acc);margin:0 0 18px}
+.lead{font-size:17px;max-width:60ch;color:var(--mute);margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 30px}
+.stats div{font-size:15px;color:var(--mute)}
+.stats strong{display:block;font-size:36px;line-height:1;color:var(--ink);font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* phone */
+.phone{position:relative;width:min(100%,340px);aspect-ratio:9/19;margin:0 auto;border-radius:48px;padding:12px;
+background:linear-gradient(145deg,#2a2d33,#0a0b0d);box-shadow:0 40px 80px -30px rgba(240,81,56,.45),0 0 0 1px #3a3d44 inset}
+.screen{height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;
+background:radial-gradient(120% 70% at 20% 0%,#ff8a5c 0%,#f05138 38%,#7a1e12 100%)}
+.status{display:flex;justify-content:space-between;color:#fff;font-size:13px;font-weight:700;padding:14px 26px 6px}
+.island{width:96px;height:26px;background:#000;border-radius:20px;margin:-26px auto 10px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:14px 16px;align-content:start}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px}
+.ic{width:100%;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
+box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 6px 12px rgba(0,0,0,.25)}
+.app span{font-size:10.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.dock{margin:8px 10px 12px;padding:10px;border-radius:28px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dock .ic{font-size:12px}
+.app{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.app{animation:none}}
+/* experience */
+.jobs{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.when{font-size:15px;color:var(--mute);white-space:nowrap}
+.job h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+.job .co{color:var(--acc);font-weight:700;margin:0 0 10px}
+.job p{margin:0 0 10px;max-width:70ch}
+.job ul{margin:0 0 12px;padding-left:20px;max-width:70ch}
+.job li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+/* skills */
+.alt{background:var(--soft)}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 40px}
+.skills h3{font-size:17px;margin:0 0 10px}
+.free{display:flex;flex-wrap:wrap;gap:8px}
+.free .tag{background:var(--acc2);border-color:transparent;font-size:14px;padding:6px 12px}
+/* contact */
+.contact{background:var(--acc);color:#fff}
+.contact h2{color:#fff}
+.contact p{font-size:17px;max-width:60ch;margin:0 0 24px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.p{background:#fff;color:var(--acc)}
+footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:22px;font-size:15px;opacity:.9}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.phone{width:min(100%,300px)}}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body>
+<nav><div class="wrap">
+  <b>Lazar Andonov</b>
+  <a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Lazar Andonov</div>
-  <a class="nav-cta" href="#" onclick="openModal(); return false;">Schedule a Meeting</a>
-</nav>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Lazar Andonov</h1>
+    <p class="role">Senior iOS Engineer · Belgrade</p>
+    <p class="lead">I build and ship iOS apps in Swift, SwiftUI and Objective-C — from architecture to App Store release. Healthcare, fintech, banking and real-time sports betting. I like testable code, modern architecture (TCA, MVVM, Swift Concurrency) and turning legacy codebases into clean SwiftUI.</p>
+    <div class="stats">
+      <div><strong>9+</strong>years in iOS</div>
+      <div><strong>20+</strong>apps launched from scratch</div>
+      <div><strong>4</strong>industries</div>
+    </div>
+    <div class="btns">
+      <a class="btn p" href="mailto:lazar@andonov.biz">lazar@andonov.biz</a>
+      <a class="btn" href="#work">See my work</a>
+    </div>
+  </div>
+  <div class="phone" role="img" aria-label="Phone home screen showing apps Lazar has worked on">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>5G</span></div>
+      <div class="island"></div>
+      <div class="grid" id="apps"></div>
+      <div class="dock" id="dock"></div>
+    </div>
+  </div>
+</div></header>
 
-<!-- HERO -->
-<div class="hero">
-  <span class="hero-eyebrow">Pre-Seed — Investor Overview</span>
-  <h1>The AI Agent That <span>Never Stops</span> Testing Your Product</h1>
-  <p class="hero-sub">
-    Autonomous QA across frontend, backend, and design — from first commit to production.
-    No manual scripts. No fragmentation. No bugs slipping through.
-  </p>
-  <div class="hero-actions">
-    <a class="btn-primary" href="#" onclick="openModal(); return false;">Schedule a Meeting</a>
-    <a class="btn-secondary" href="mailto:lazar@andonov.biz">lazar@andonov.biz</a>
-  </div>
-</div>
+<section class="band" id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="jobs" id="jobs"></div>
+</div></section>
 
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stat-item">
-    <span class="stat-val">35M+</span>
-    <div class="stat-lbl">RSD Revenue 2026</div>
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>What I work with</h2>
+  <div class="skills" id="sk"></div>
+  <div style="margin-top:40px">
+    <h3 style="font-size:17px;margin:0 0 10px">Freelance clients</h3>
+    <div class="free" id="free"></div>
   </div>
-  <div class="stat-item">
-    <span class="stat-val">15+</span>
-    <div class="stat-lbl">Enterprise Clients</div>
-  </div>
-  <div class="stat-item">
-    <span class="stat-val">5</span>
-    <div class="stat-lbl">Markets</div>
-  </div>
-  <div class="stat-item">
-    <span class="stat-val">A+</span>
-    <div class="stat-lbl">Credit Rating</div>
-  </div>
-</div>
+</div></section>
 
-<!-- PROBLEM -->
-<section id="problem">
-  <div class="section-label">The Problem</div>
-  <div class="divider"></div>
-  <h2 class="section-title">Manual QA Is Broken</h2>
-  <p class="section-body">
-    Software teams spend enormous time and money on quality assurance — yet bugs still reach
-    production. Manual testing is slow, inconsistent, and doesn't scale with modern development cycles.
-  </p>
-  <div class="grid-2">
-    <div class="prob-card">
-      <h3>Too Slow</h3>
-      <p>Manual QA cycles take days or weeks. By the time bugs are found and filed, the codebase has already moved on.</p>
-    </div>
-    <div class="prob-card">
-      <h3>Inconsistent Coverage</h3>
-      <p>Human testers miss edge cases. Frontend and backend are rarely tested in unison. Design drift goes undetected.</p>
-    </div>
-    <div class="prob-card">
-      <h3>Painful Documentation</h3>
-      <p>Filing bug reports is manual and unstructured. Critical context is lost between testers, developers, and PMs.</p>
-    </div>
-    <div class="prob-card">
-      <h3>Tool Fragmentation</h3>
-      <p>Figma for design, Jira for tracking, separate tools for testing — none of which talk to each other automatically.</p>
-    </div>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build your next app</h2>
+  <p>Open to senior iOS roles and freelance projects — new apps, SwiftUI rewrites and Objective-C → Swift migrations.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:lazar@andonov.biz">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/lazar-andonov-270b90133/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/lazarandonov" target="_blank" rel="noopener">GitHub</a>
   </div>
-</section>
+  <div class="meta"><span>lazar@andonov.biz</span><span>Belgrade, Serbia</span><span>Serbian (native) · English (fluent)</span></div>
+</div></section>
 
-<!-- SOLUTION -->
-<section id="solution" style="background: var(--lgray); max-width: 100%; padding: 80px 40px;">
-<div style="max-width: 1100px; margin: 0 auto;">
-  <div class="section-label">The Solution</div>
-  <div class="divider"></div>
-  <h2 class="section-title">One Agent. Full Stack. Any Stage.</h2>
-  <p class="section-body">
-    An AI QA agent that plugs into your entire product stack and autonomously tests,
-    documents, and files bugs — whether your product is in development or already live.
-  </p>
-  <div class="feat-grid">
-    <div class="feat-card">
-      <h3>Universal Integration</h3>
-      <p>Connects to websites, web apps, Figma, Adobe XD, Jira, Linear, GitHub Issues, and any project board via API.</p>
-    </div>
-    <div class="feat-card">
-      <h3>Full-Stack Testing</h3>
-      <p>Tests both frontend (UI, UX, responsiveness) and backend (APIs, data integrity, performance) in one autonomous run.</p>
-    </div>
-    <div class="feat-card">
-      <h3>Works at Any Stage</h3>
-      <p>Runs on projects in active development and on live production environments — continuous QA from first commit to launch.</p>
-    </div>
-    <div class="feat-card">
-      <h3>Smart Bug Filing</h3>
-      <p>Automatically creates structured bug epics with FE and BE breakdowns, screenshots, reproduction steps, and severity levels.</p>
-    </div>
-    <div class="feat-card">
-      <h3>Offline Report Generation</h3>
-      <p>No project board? Generates a clean, organized bug report document with full FE/BE categorization — ready to share.</p>
-    </div>
-    <div class="feat-card">
-      <h3>Design-to-Dev Validation</h3>
-      <p>Compares live implementation against Figma or Adobe XD designs to detect visual regressions before they reach the client.</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="section-label">How It Works</div>
-  <div class="divider"></div>
-  <h2 class="section-title">From Setup to Bug Report in Minutes</h2>
-  <p class="section-body">No onboarding calls. No custom configuration. Connect your stack and the agent handles the rest.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div class="step-content">
-        <h3>Connect Your Stack</h3>
-        <p>Link your product URL, Figma/Adobe XD design files, codebase, and project board. Setup takes under 10 minutes.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div class="step-content">
-        <h3>Define Your Scope</h3>
-        <p>Tell the agent what to test — specific flows, full regression, design consistency, API endpoints, or all of the above.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div class="step-content">
-        <h3>Agent Runs Autonomously</h3>
-        <p>The AI crawls your product, executes test scenarios across FE and BE, compares against design files, and identifies issues with full context.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">04</div>
-      <div class="step-content">
-        <h3>Bugs Are Filed or Documented</h3>
-        <p>Synced with a board? Structured bug epics are created automatically. No board? A clean, categorized report document is generated and ready to share.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section id="team" style="background: var(--lgray); max-width: 100%; padding: 80px 40px;">
-<div style="max-width: 1100px; margin: 0 auto;">
-  <div class="section-label">The Team</div>
-  <div class="divider"></div>
-  <h2 class="section-title">Built by People Who Lived the Problem</h2>
-  <p class="section-body">
-    We are not researchers who discovered a QA gap in a lab. We are software builders who shipped
-    production systems for 15+ enterprise clients — and built this because nothing on the market
-    was good enough for the work we were already doing.
-  </p>
-  <div class="team-grid">
-    <div class="team-card">
-      <div class="name">Lazar Andonov</div>
-      <div class="role">Co-Founder — Business & Growth</div>
-      <p>7 new enterprise clients closed in 2026. Opened markets across Serbia, Montenegro, Croatia, and beyond. Former competitive basketball player who trained alongside NBA player Vasilije Micic. Deep expertise in B2B negotiations, client discovery, and product positioning.</p>
-    </div>
-    <div class="team-card">
-      <div class="name">Mihajlo Jezdic</div>
-      <div class="role">Co-Founder — Engineering & Product</div>
-      <p>Led engineering delivery for 15+ production projects across mobile, web, and e-commerce. Architected systems at scale for telecom, fintech, and public sector clients — including the official EXPO 2027 Belgrade app and the Yettel Serbia iOS platform.</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- CTA -->
-<div class="cta-section">
-  <h2>Let's Talk</h2>
-  <p>
-    We are raising a pre-seed round and looking for investors who bring more than capital.
-    If this resonates, we'd love 30 minutes of your time.
-  </p>
-  <div class="cta-buttons">
-    <a class="btn-primary" href="#" onclick="openModal(); return false;">Schedule a Meeting</a>
-    <a class="btn-secondary" href="mailto:lazar@andonov.biz">Send a Message</a>
-  </div>
-</div>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-label" style="text-align:center">Contact</div>
-  <div class="divider" style="margin: 8px auto 20px;"></div>
-  <h2 class="section-title" style="text-align:center">Get in Touch</h2>
-  <div class="contact-box">
-    <div class="contact-item">
-      <div class="clabel">Co-Founder, Business</div>
-      <div class="cname">Lazar Andonov</div>
-      <div class="crole">Business Development & Growth</div>
-      <a href="mailto:lazar@andonov.biz">lazar@andonov.biz</a>
-      <a href="tel:+381606475250">+381 60 647 5250</a>
-    </div>
-    <div class="contact-item">
-      <div class="clabel">Co-Founder, Engineering</div>
-      <div class="cname">Mihajlo Jezdic</div>
-      <div class="crole">Engineering & Product</div>
-      <a href="mailto:mihajlojezdic@gmail.com">mihajlojezdic@gmail.com</a>
-      <a href="tel:+381603129506">+381 60 312 9506</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 Lazar Andonov &amp; Mihajlo Jezdic — Confidential. For investor use only.
-</footer>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <h3>Schedule a Meeting</h3>
-    <p>Choose how you'd like to connect with us. We're available for a 30-minute intro call at your convenience.</p>
-    <div class="modal-options">
-      <a class="modal-option" href="mailto:lazar@andonov.biz?subject=Meeting Request — Investor Call&body=Hi Lazar,%0D%0A%0D%0AI'd like to schedule a call to learn more about your AI QA platform.%0D%0A%0D%0APreferred time:%0D%0A%0D%0ABest regards,">
-        <span class="icon">✉️</span>
-        <div>
-          <div>Email Us Directly</div>
-          <div style="font-size:12px;font-weight:400;color:#6B7280;margin-top:2px">lazar@andonov.biz</div>
-        </div>
-      </a>
-      <a class="modal-option" href="https://calendly.com" target="_blank">
-        <span class="icon">📅</span>
-        <div>
-          <div>Book via Calendly</div>
-          <div style="font-size:12px;font-weight:400;color:#6B7280;margin-top:2px">Pick a time that works for you</div>
-        </div>
-      </a>
-      <a class="modal-option" href="https://wa.me/381606475250" target="_blank">
-        <span class="icon">💬</span>
-        <div>
-          <div>WhatsApp</div>
-          <div style="font-size:12px;font-weight:400;color:#6B7280;margin-top:2px">+381 60 647 5250</div>
-        </div>
-      </a>
-    </div>
-    <button class="modal-close" onclick="closeModal()">Close</button>
-  </div>
-</div>
+<footer><div class="wrap">© <span id="yr"></span> Lazar Andonov · andonov.biz</div></footer>
 
 <script>
-  function openModal()  { document.getElementById('modal').classList.add('open'); }
-  function closeModal() { document.getElementById('modal').classList.remove('open'); }
-</script>
+{
+const apps=[["TopBet","TB","#1d2b53"],["EXPO 2027","EX","#0e7c66"],["AutoBaza","AB","#2a62d9"],["Teladoc","TD","#5b2a86"],
+["Raiffeisen","RB","#e2b007"],["Hövding","HÖ","#20232a"],["Shimano","SP","#0a4ea3"],["OneTraffic","OT","#d94a1e"],
+["Fleaty","FL","#16a085"],["InDiMa","ID","#8e44ad"],["CombMe","CM","#c0392b"],["ApParking","AP","#2c3e50"],
+["Yettel","YT","#3a9b3a"],["HealthLy","HL","#e05a8a"],["Petersons","PE","#7d5a3c"],["Rori","RO","#ff7a45"]];
+const dock=[["Swift","S","#f05138"],["SwiftUI","UI","#1a73e8"],["TCA","TCA","#111"],["XCTest","XT","#3c9a5f"]];
+const icon=(a,i)=>`<div class="app" style="animation-delay:${i*35}ms"><div class="ic" style="background:${a[2]}">${a[1]}</div><span>${a[0]}</span></div>`;
+document.getElementById('apps').innerHTML=apps.map(icon).join('');
+document.getElementById('dock').innerHTML=dock.map((a,i)=>`<div class="ic" style="background:${a[2]}" title="${a[0]}">${a[1]}</div>`).join('');
 
+const jobs=[
+{t:"iOS Engineer",c:"SolveIT d.o.o., Belgrade",w:"Jul 2026 — Present",
+ d:"Own client iOS products end-to-end, from architecture to App Store release, on a modern stack: SwiftUI, TCA, unidirectional data flow and Swift Concurrency.",
+ b:["<b>TopBet</b> — single-handedly rewrote a live sports-betting and casino platform from legacy UIKit to SwiftUI + TCA: live betting engine, bet slip, payments and casino integrations. Real-time odds over WebSockets, reducers covered with XCTest, releases automated with Fastlane.",
+    "<b>EXPO 2027 Belgrade</b> — developed the official iOS app for the specialised exhibition (UIKit, MVVM + Coordinator).",
+    "<b>AutoBaza</b> — built and shipped a native SwiftUI app to the App Store."],
+ s:["Swift","SwiftUI","TCA","Swift Concurrency","Combine","WebSockets","XCTest","Fastlane"]},
+{t:"iOS Developer",c:"Teladoc, Belgrade",w:"Apr 2022 — Jul 2026",
+ d:"Worked on two flagship apps of a global telehealth company: Providers (for clinicians) and Member (for patients).",
+ b:["Built the Mental Health survey module with 20 question types as reusable components.",
+    "Migrated legacy Objective-C components to Swift.",
+    "Optimised sync/async task handling with GCD for better responsiveness.",
+    "Custom calendars and interactive survey elements with rich Core Animation."],
+ s:["Swift","Objective-C","UIKit","Core Animation","GCD","Firebase","Fastlane"]},
+{t:"iOS Developer",c:"Zesium Mobile, Novi Sad",w:"Jan 2019 — Apr 2022",
+ d:"Built client apps from scratch, picking the right architecture (MVC, MVP, MVVM, VIPER) for each project's scale.",
+ b:["Built from scratch: ShimanoPredator and ShimanoTribal (MVP), InDiMa and ApParkingSpot (MVVM + RxSwift), CombMe (MVVM).",
+    "Fleaty — led a UI rework and refactored async handling with GCD.",
+    "Hövding — set up the MVVM architecture, reusable UI components and the networking layer.",
+    "OneTraffic (Objective-C) — accident reporting, radio station list and Spotify integration."],
+ s:["Swift","Objective-C","RxSwift","Alamofire","Firebase","Bitrise"]},
+{t:"iOS Developer",c:"NF Innova, Belgrade",w:"Jul 2018 — Jan 2019",
+ d:"Banking apps: dashboards, accounts, payments, loans and currency exchange.",
+ b:["Raiffeisen Bank Serbia — refactored the dashboard, added push notifications and currency exchange.",
+    "IBQ and APS Malta — built both apps from scratch using MVP."],
+ s:["Objective-C","Swift","SnapKit","Alamofire"]},
+{t:"iOS Developer",c:"OpenRatio, Belgrade",w:"Oct 2017 — Jul 2018",
+ d:"Objective-C app builder for a CMS platform that lets users create their own mobile apps. Implemented side-menu navigation and Stripe payments.",
+ b:[],s:["Objective-C","Stripe"]}];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job">
+ <div class="when">${j.w}</div>
+ <div><h3>${j.t}</h3><p class="co">${j.c}</p><p>${j.d}</p>
+ ${j.b.length?`<ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ <div class="tags">${j.s.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></article>`).join('');
+
+const sk=[["Languages & concurrency","Swift · Objective-C · async/await · GCD · Combine · RxSwift"],
+["UI","SwiftUI · UIKit · Core Animation · WidgetKit · VoiceOver · Localization"],
+["Architecture","TCA · MVVM + Coordinator · MVI · VIPER · MVP · MVC"],
+["Networking & data","REST · GraphQL · WebSockets · Socket.IO · WebRTC · Core Data · SwiftData · Realm · Keychain"],
+["Apple frameworks","StoreKit · Apple Pay · HealthKit · MapKit · Core Location · Core Bluetooth · AVFoundation · Core ML · Vision · ARKit"],
+["Integrations","Firebase · Push · Google Maps · Sign in with Apple / Google · Stripe · RevenueCat · 3D Secure"],
+["Testing & CI/CD","XCTest · XCUITest · Instruments · SwiftLint · SPM · Fastlane · Bitrise · Jenkins · Xcode Cloud · TestFlight"],
+["Migration","Objective-C → Swift · UIKit → SwiftUI · SwiftUI + UIKit interop"]];
+document.getElementById('sk').innerHTML=sk.map(([h,v])=>`<div><h3>${h}</h3><div class="tags">${v.split(' · ').map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+
+const free="Yettel · S-Leasing · MojOne · Lolly · eSanduče · Con.tact · HealthLy · BeyondPulse · BeyondPulse Coach · Rori · M2S · Petersons".split(' · ');
+document.getElementById('free').innerHTML=free.map(x=>`<span class="tag">${x}</span>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
 </body>
 </html>
